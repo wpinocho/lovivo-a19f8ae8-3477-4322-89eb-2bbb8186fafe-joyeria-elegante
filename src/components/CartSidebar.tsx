@@ -63,28 +63,28 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
       <SheetContent side="right" className="w-full sm:w-96 p-0" aria-describedby="cart-description">
         <div className="flex flex-col h-full">
           <SheetHeader className="p-6 border-b">
-            <SheetTitle className="flex items-center gap-2">
-              Shopping Cart
-              <Link to="/cart" onClick={onClose} className="hover:opacity-70 transition-opacity">
-                <ExternalLink className="h-4 w-4" />
+            <SheetTitle className="flex items-center gap-2 text-2xl" style={{fontFamily: 'Playfair Display, serif'}}>
+              Tu Carrito
+              <Link to="/cart" onClick={onClose} className="hover:text-primary transition-colors">
+                <ExternalLink className="h-5 w-5" />
               </Link>
             </SheetTitle>
             <div id="cart-description" className="sr-only">
-              Review and modify the products in your shopping cart
+              Revisa y modifica los productos en tu carrito
             </div>
           </SheetHeader>
 
           {state.items.length === 0 ? (
             <div className="flex-1 flex items-center justify-center p-6">
               <div className="text-center">
-                <h3 className="text-lg font-medium text-foreground mb-2">
-                  Your cart is empty
+                <h3 className="text-xl font-semibold text-foreground mb-3">
+                  Tu carrito está vacío
                 </h3>
-                <p className="text-muted-foreground mb-4">
-                  Add some products to start your purchase
+                <p className="text-muted-foreground mb-6">
+                  Descubre nuestras hermosas piezas de joyería
                 </p>
-                <Button onClick={onClose} variant="outline">
-                  Continue Shopping
+                <Button onClick={onClose} className="btn-gold">
+                  Explorar Joyas
                 </Button>
               </div>
             </div>
@@ -169,12 +169,12 @@ export const CartSidebar = ({ isOpen, onClose }: CartSidebarProps) => {
                 </div>
 
                 <Button 
-                  className="w-full mt-4" 
+                  className="w-full mt-6 btn-gold h-12 text-base" 
                   size="lg" 
                   onClick={handleCreateCheckout} 
                   disabled={isCreatingOrder}
                 >
-                  {isCreatingOrder ? 'Processing...' : 'Checkout'}
+                  {isCreatingOrder ? 'Procesando...' : 'Finalizar Compra'}
                 </Button>
               </div>
             </>
